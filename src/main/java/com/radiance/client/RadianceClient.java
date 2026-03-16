@@ -53,10 +53,9 @@ public class RadianceClient implements ClientModInitializer {
             copyFileFromResource(dllTargetPath, dllResourcePath);
 
             System.load(dllTargetPath.toAbsolutePath().toString());
-
+            
             Path dlssTargetPath = radianceDir.resolve("nvngx_dlss.dll");
             Path dlssDTargetPath = radianceDir.resolve("nvngx_dlssd.dll");
-
             if (!Files.exists(dlssTargetPath) || !Files.exists(dlssDTargetPath)) {
                 throw new RuntimeException("DLSS runtime libraries not found!");
             }
@@ -68,10 +67,9 @@ public class RadianceClient implements ClientModInitializer {
             System.load(soTargetPath.toAbsolutePath().toString());
 
             Path dlssTargetPath = radianceDir.resolve("libnvidia-ngx-dlss.so.310.5.3");
-            Path dlssDTargetPath = radianceDir.resolve("libnvidia-ngx-dlssd.so.310.5.3");
-
+            Path dlssDTargetPath = radianceDir.resolve("libnvidia-ngx-dlssd.so.310.5.3"); 
             if (!Files.exists(dlssTargetPath) || !Files.exists(dlssDTargetPath)) {
-                throw new RuntimeException("DLSS runtime libraries not found!");
+                throw new RuntimeException("DLSS runtime libraries at " + radianceDir + " not found!");
             }
         } else {
             throw new RuntimeException("The OS " + osName + " is not supported");

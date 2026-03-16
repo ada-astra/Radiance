@@ -1,0 +1,7 @@
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJAVA_PROJECT_ROOT_DIR=/opt/apps/Radiance -DUSE_AMD=ON -DMCVR_ENABLE_NRD=ON
+
+/usr/lib/jvm/java-21-openjdk-amd64
+
+Install Vulkan
+
+install glslang-tools 

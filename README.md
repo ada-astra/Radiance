@@ -55,6 +55,7 @@ Currently, if the DLSS runtime libraries are not found, the mod will **cause a c
 
 Note for AMD Users: If the DLSS runtime is missing, download the DLSS runtime libraries or create a dummy empty file with the same filename to bypass the startup check. This will be fixed in the next update.
 
+
 #### Windows
 
 Download the files listed below from [here](https://github.com/NVIDIA/DLSS/tree/v310.5.3/lib/Windows_x86_64/rel) to the `.minecraft/radiance` folder (if the folder not exist, create one).
@@ -71,6 +72,10 @@ Download the files listed below from [here](https://github.com/NVIDIA/DLSS/tree/
 
 # Build
 
+
+### Install Vulkan SDK
+Critically important to the later compilation steps, you need to install the Vulkan SDK, which is freely available [here](https://vulkan.lunarg.com/sdk/home). **For Linux Users,** be sure to run `set-env.sh` to initialize the environmental variables! 
+
 First, compile Java with `gradle` to generate the JNI native headers.
 
 ```
@@ -83,9 +88,9 @@ Then, clone the [Minecraft Vulkan Renderer (MCVR)](https://github.com/Minecraft-
 git clone https://github.com/Minecraft-Radiance/MCVR.git
 ```
 
-Use `cmake` to build it and install it. Please refer to [this](https://github.com/Minecraft-Radiance/MCVR) for detail.
+Use `cmake` to build it and install it. Please refer to [this](https://github.com/Minecraft-Radiance/MCVR) for details.
 
-Finally, build with `./gradlew build`.
+Finally, build with `./gradlew build`. The mod jar file will appear under `build/libs`; you can ignore the -sources jar file. Move it to `.minecraft/mods` and it should work. 
 
 # TODO List
 
